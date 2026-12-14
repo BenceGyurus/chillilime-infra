@@ -1,0 +1,36 @@
+service:
+  type: ClusterIP
+
+ports:
+  web:
+    port: 80
+  websecure:
+    port: 443
+
+api:
+  dashboard: true
+  insecure: false
+
+ingressRoute:
+  dashboard:
+    enabled: true
+    matchRule: Host(`dashboard.docker.localhost`)
+    entryPoints:
+      - web
+
+gateway:
+  listeners:
+    web:
+      port: 80
+      protocol: HTTP
+      namespacePolicy:
+        from: All
+log:
+  level: INFO
+
+accessLog:
+  enabled: true
+
+metrics:
+  prometheus:
+    enabled: true
