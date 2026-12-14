@@ -4,12 +4,13 @@
 | --- | --- |
 | [mc](mc/README.md) | Minecraft VM, Crafty Docker-stack és node-exporter |
 | [monitoring](monitoring/README.md) | monitoring VM, konfigurációk és Docker-stack |
+| [talos](talos/README.md) | három Proxmox VM Talos ISO-val, külön helyi konfigurálással |
 | [forgejo](forgejo/README.md) | Forgejo VM külön mirror adatlemezzel és külön Debian Actions runner VM |
 | [loadbalancer](loadbalancer/README.md) | Debian LXC, Traefik és node-exporter |
 | [router](router/README.md) | egy OPNsense VLAN-erőforrás, még hiányos modul |
 
 A könyvtárak önálló root modulok, külön local state-tel. A Proxmox-modulok
-`bpg/proxmox` és `hashicorp/null` providert használnak. A provider-hitelesítés
+`bpg/proxmox` providert használnak, a provisionerekhez egyes modulok `hashicorp/null`-t is. A provider-hitelesítés
 `TF_VAR_*` környezeti változókból adható meg; a `.env` fájlokat a Terraform nem olvassa be magától.
 
 Példa egy modul könyvtárában, saját helyi `.env` létrehozása után:

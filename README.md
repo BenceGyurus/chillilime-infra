@@ -8,6 +8,7 @@ Traefik loadbalancerrel és Prometheus/Grafana monitoringgal.
 | Rész | Feladat | Leírás |
 | --- | --- | --- |
 | Terraform | VM-ek, LXC és szolgáltatások előkészítése | [terraform](terraform/README.md) |
+| Talos | 1 control plane és 2 worker Proxmoxon | [telepítés](terraform/talos/README.md) |
 | Docker | Crafty, Minecraft-router, PostgreSQL és monitoring | [docker](docker/README.md) |
 | Konfigurációk | Traefik, Prometheus, Grafana, proxy minták | [config](config/README.md) |
 | Ansible | Loadbalancer tűzfal | [ansbile](ansbile/README.md) |
@@ -26,9 +27,12 @@ A könyvtár neve jelenleg `ansbile`; a parancsokban is ezt használd.
 | Monitoring | `10.1.1.4` | 103-as VM |
 | Forgejo | `10.1.1.5` | 104-es VM, 15 GiB OS + 50 GiB mirror adat |
 | Forgejo runner | privát infrastruktúra-beállítás | Debian VM, 80 GiB, 10 CPU / 16 GiB RAM |
+| Talos control plane | `10.1.1.20` (javasolt) | 120-as VM |
+| Talos workerek | `10.1.1.21`, `10.1.1.22` (javasolt) | 121-es és 122-es VM |
 | Loadbalancer | `10.1.1.254` | Debian LXC |
 
-A VM-ek a 100-as template-ből készülnek, a belső hálózat a `vmbr1` bridge-et használja.
+A Debian VM-ek a 100-as template-ből készülnek, a Talos VM-ek saját ISO-ról indulnak.
+A belső hálózat a `vmbr1` bridge-et használja.
 Az `interfaces` fájl gépspecifikus példa, nem automatikus telepítő. A `vmbr1` címében
 jelenleg `10.1.1.0/24` szerepel, ami ebben az alhálózatban hálózati cím; alkalmazás előtt
 ellenőrizd a tényleges hostcímet, a gateway-t, a fizikai interfészeket és az útvonalakat.

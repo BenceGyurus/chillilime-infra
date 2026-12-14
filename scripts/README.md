@@ -1,5 +1,12 @@
 # Telepítőscriptek
 
+## Helyi konfigurálás
+
+`talos-config.sh`: a [Talos telepítéshez](../terraform/talos/README.md) generál kulcsokat és
+gépenkénti konfigurációt a saját gépeden. Nem csatlakozik a VM-ekhez, nem kell hozzá sudo.
+
+## Debian telepítők
+
 - `docker.sh`: Debian Docker APT repository, Docker Engine, Buildx és Compose plugin telepítése.
   Ütköző csomagok eltávolításával és csomagtelepítéssel jár.
 - `forgejo-storage.sh`: a sorozatszám alapján azonosított Forgejo adatlemez biztonságos

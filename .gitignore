@@ -65,6 +65,11 @@ __pycache__/
 *.pyc
 
 # Private key material and service secrets
+/terraform/talos/generated/
+/terraform/talos/controlplane.yaml
+/terraform/talos/worker.yaml
+/terraform/talos/talosconfig
+/terraform/talos/kubeconfig
 *.pem
 *.key
 id_rsa
