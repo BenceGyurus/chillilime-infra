@@ -16,7 +16,27 @@ variable "proxmox_insecure" {
   default = false
 }
 
-variable "talos_iso" {
+variable "cluster_name" {
   type    = string
-  default = "local:iso/metal-amd64.iso"
+  default = "Bence's lab cluster"
+}
+
+variable "talos_version" {
+  type    = string
+  default = "v1.14.8"
+}
+
+variable "talos_iso_datastore" {
+  type    = string
+  default = "local"
+}
+
+variable "gateway" {
+  type    = string
+  default = "10.1.1.1"
+}
+
+variable "dns_servers" {
+  type    = list(string)
+  default = ["8.8.8.8", "1.1.1.1"]
 }
