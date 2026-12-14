@@ -7,7 +7,7 @@ spec:
   interval: 5m0s
   dependsOn:
     - name: longhorn
-    - name: metallb
+    - name: metallb-config
   path: ./apps/grafana
   prune: true
   sourceRef:
