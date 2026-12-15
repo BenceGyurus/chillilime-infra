@@ -10,6 +10,8 @@ spec:
     - name: metallb-config
   path: ./apps/grafana
   prune: true
+  wait: true
+  timeout: 5m0s
   sourceRef:
     kind: GitRepository
     name: flux-system

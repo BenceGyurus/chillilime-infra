@@ -1,0 +1,20 @@
+deploymentStrategy:
+  type: Recreate
+
+persistence:
+  enabled: true
+  existingClaim: grafana-pvc
+
+plugins:
+  - alexanderzobnin-zabbix-app
+
+grafana.ini:
+  server:
+    root_url: http://grafana.local.gyurus.hu
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    memory: 750Mi

@@ -1,0 +1,26 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: grafana
+  namespace: grafana
+spec:
+  interval: 10m0s
+  releaseName: grafana
+  chart:
+    spec:
+      chart: grafana
+      version: "15.0.0"
+      sourceRef:
+        kind: HelmRepository
+        name: grafana-community
+        namespace: grafana
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  valuesFrom:
+    - kind: ConfigMap
+      name: grafana-values
+      valuesKey: values.yaml
