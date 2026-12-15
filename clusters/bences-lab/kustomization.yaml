@@ -8,3 +8,4 @@ resources:
   - metrics-server.yaml
   - garage.yaml
   - loki.yaml
+  - grafana.yaml
