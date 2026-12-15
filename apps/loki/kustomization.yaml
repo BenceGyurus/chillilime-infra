@@ -4,6 +4,7 @@ resources:
   - namespace.yaml
   - helmrepository.yaml
   - helmrelease.yaml
+  - ingress.yaml
 configMapGenerator:
   - name: loki-values
     namespace: loki

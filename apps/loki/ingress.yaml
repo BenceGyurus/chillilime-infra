@@ -1,0 +1,14 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: loki-ingress
+  namespace: loki
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`loki.local.gyurus.hu`)
+      kind: Rule
+      services:
+        - name: loki
+          port: 3100
