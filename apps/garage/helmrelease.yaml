@@ -1,0 +1,50 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: garage
+  namespace: garage
+spec:
+  interval: 10m0s
+  releaseName: garage
+  chart:
+    spec:
+      chart: garage
+      version: "0.10.8"
+      sourceRef:
+        kind: HelmRepository
+        name: garage
+        namespace: garage
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    remediation:
+      retries: 3
+  values:
+    garage:
+      singleNode: true
+    persistence:
+      meta:
+        storageClass: longhorn-mirror-2node
+        size: 512Mi
+      data:
+        storageClass: longhorn-mirror-2node
+        size: 5Gi
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        memory: 512Mi
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: 3903
+      initialDelaySeconds: 10
+      periodSeconds: 30
+    readinessProbe:
+      httpGet:
+        path: /health
+        port: 3903
+      initialDelaySeconds: 5
+      periodSeconds: 10
