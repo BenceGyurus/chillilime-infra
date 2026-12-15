@@ -1,0 +1,12 @@
+apiVersion: externaldns.k8s.io/v1alpha1
+kind: DNSEndpoint
+metadata:
+  name: custom-external-record
+  namespace: default
+spec:
+  endpoints:
+    - dnsName: zabbix.gyurus.hu
+      recordType: A
+      targets:
+        - "10.1.1.12"
+      recordTTL: 300

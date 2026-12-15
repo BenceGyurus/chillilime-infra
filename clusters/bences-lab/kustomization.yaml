@@ -9,3 +9,4 @@ resources:
   - garage.yaml
   - loki.yaml
   - grafana.yaml
+  - dns.yaml
