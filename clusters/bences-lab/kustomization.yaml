@@ -9,4 +9,5 @@ resources:
   - garage.yaml
   - loki.yaml
   - grafana.yaml
+  - grafana-mcp.yaml
   - dns.yaml

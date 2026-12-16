@@ -1,0 +1,16 @@
+grafana:
+  url: http://grafana.grafana.svc.cluster.local
+  apiKeySecret:
+    name: grafana-mcp-credentials
+    key: api-key
+
+allowedHosts:
+  extra:
+    - grafana-mcp.local.gyurus.hu
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    memory: 256Mi
