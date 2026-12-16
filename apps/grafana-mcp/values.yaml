@@ -8,6 +8,9 @@ allowedHosts:
   extra:
     - grafana-mcp.local.gyurus.hu
 
+extraArgs:
+  - --transport=streamable-http
+
 resources:
   requests:
     cpu: 50m
