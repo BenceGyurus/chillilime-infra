@@ -1,0 +1,36 @@
+apiVersion: mc-operator.dhv.sh/v1alpha1
+kind: MinecraftServer
+metadata:
+  name: test-mc-server
+  namespace: mc
+spec:
+  acceptEula: true
+  server:
+    type: Paper
+    version: "26.3"
+  properties:
+    motd: "Szia a kubernetesben futok durva mi?"
+    onlineMode: false
+    difficulty: Normal
+    gameMode: Survival
+    maxPlayers: 10
+    viewDistance: 10
+  jvm:
+    initialMemory: 1G
+    maxMemory: 1500M
+    extraJvmArgs:
+      - "-XX:+UseG1GC"
+      - "-XX:G1HeapRegionSize=4M"
+      - "-XX:+UnlockExperimentalVMOptions"
+      - "-XX:MaxGCPauseMillis=200"
+  resources:
+    cpuRequest: 500m
+    memoryRequest: 1536Mi
+    memoryLimit: 2Gi
+  storage:
+    enabled: true
+    size: 5Gi
+    storageClassName: longhorn-mirror-2node
+    deleteWithServer: false
+  service:
+    type: ClusterIP

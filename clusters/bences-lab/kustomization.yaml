@@ -11,5 +11,6 @@ resources:
   - loki.yaml
   - grafana.yaml
   - grafana-mcp.yaml
+  - minecraft-servers.yaml
   - dns.yaml
   - mc-operator.yaml
