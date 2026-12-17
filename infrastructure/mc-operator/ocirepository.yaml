@@ -1,0 +1,13 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: mc-operator
+  namespace: mc-operator-system
+spec:
+  interval: 1h0m0s
+  url: oci://ghcr.io/danihengeveld/charts/mc-operator
+  ref:
+    tag: 0.1.0-alpha.2_1
+  layerSelector:
+    mediaType: "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+    operation: copy

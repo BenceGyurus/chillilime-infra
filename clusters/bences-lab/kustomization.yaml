@@ -11,3 +11,4 @@ resources:
   - grafana.yaml
   - grafana-mcp.yaml
   - dns.yaml
+  - mc-operator.yaml
