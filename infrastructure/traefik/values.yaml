@@ -1,11 +1,14 @@
 service:
-  type: ClusterIP
+  spec:
+    type: LoadBalancer
 
 ports:
-  web:
-    port: 80
-  websecure:
-    port: 443
+  mc:
+    port: 25565
+    expose:
+      default: true
+    exposedPort: 25565
+    protocol: TCP
 
 api:
   dashboard: true
@@ -18,19 +21,8 @@ ingressRoute:
     entryPoints:
       - web
 
-gateway:
-  listeners:
-    web:
-      port: 80
-      protocol: HTTP
-      namespacePolicy:
-        from: All
 log:
   level: INFO
 
 accessLog:
   enabled: true
-
-metrics:
-  prometheus:
-    enabled: true
