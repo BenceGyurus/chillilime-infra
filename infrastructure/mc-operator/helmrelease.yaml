@@ -20,3 +20,42 @@ spec:
     - kind: ConfigMap
       name: mc-operator-values
       valuesKey: values.yaml
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: mc-operator
+            patch: |-
+              - op: replace
+                path: /spec/template/spec/containers/0/livenessProbe
+                value:
+                  tcpSocket:
+                    port: 8080
+                  initialDelaySeconds: 15
+                  periodSeconds: 20
+              - op: replace
+                path: /spec/template/spec/containers/0/readinessProbe
+                value:
+                  tcpSocket:
+                    port: 8080
+                  initialDelaySeconds: 5
+                  periodSeconds: 10
+          - target:
+              kind: MutatingWebhookConfiguration
+              name: mc-operator-mutators
+            patch: |-
+              apiVersion: admissionregistration.k8s.io/v1
+              kind: MutatingWebhookConfiguration
+              metadata:
+                name: mc-operator-mutators
+              $patch: delete
+          - target:
+              kind: ValidatingWebhookConfiguration
+              name: mc-operator-validators
+            patch: |-
+              apiVersion: admissionregistration.k8s.io/v1
+              kind: ValidatingWebhookConfiguration
+              metadata:
+                name: mc-operator-validators
+              $patch: delete
